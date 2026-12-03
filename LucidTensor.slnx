@@ -1,21 +1,9 @@
 <Solution>
-
-  <Folder Name="/docs/">
-  </Folder>
-
-  <Folder Name="/Solution Items/">
-    <File Path=".editorconfig" />
-    <File Path=".gitignore" />
-    <File Path="Directory.Build.props" />
-    <File Path="Directory.Packages.props" />
-    <File Path="README.md" />
-  </Folder>
-
   <Folder Name="/src/">
+    <Project Path="src/LucidTensor.Console/LucidTensor.Console.csproj" />
     <Project Path="src/LucidTensor.Core/LucidTensor.Core.csproj" />
-    <Project Path="src/LucidTensor.IO/LucidTensor.IO.csproj" />
-    <Project Path="src/LucidTensor.UI/LucidTensor.UI.csproj" />
   </Folder>
+<<<<<<< HEAD
 
   <Folder Name="/tests/">
     <Project Path="tests/LucidTensor.Tests/LucidTensor.Tests.csproj" />
@@ -30,3 +18,6 @@
     </Project>
   </Folder>
 </Solution>
+=======
+</Solution>
+>>>>>>> prototype

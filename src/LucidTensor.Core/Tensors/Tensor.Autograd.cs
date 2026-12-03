@@ -28,6 +28,19 @@ public sealed partial class Tensor
     /// <summary>Explicit update of a leaf, permitted only inside NoGrad.</summary>
     public void AddInPlace(Tensor other, float alpha = 1f)
     {
+<<<<<<< HEAD
+=======
+        ValidateUpdate(other, alpha);
+
+        for (var i = 0; i < Length; i++)
+            _data[i] += alpha * other._data[i];
+
+        Version++;
+    }
+
+    internal void ValidateUpdate(Tensor other, float alpha)
+    {
+>>>>>>> prototype
         ArgumentNullException.ThrowIfNull(other);
 
         if (Autograd.IsRecording || !IsLeaf)
@@ -39,11 +52,14 @@ public sealed partial class Tensor
 
         if (!float.IsFinite(alpha))
             throw new ArgumentOutOfRangeException(nameof(alpha));
+<<<<<<< HEAD
 
         for (var i = 0; i < Length; i++)
             _data[i] += alpha * other._data[i];
 
         Version++;
+=======
+>>>>>>> prototype
     }
 
     private static Tensor Record(

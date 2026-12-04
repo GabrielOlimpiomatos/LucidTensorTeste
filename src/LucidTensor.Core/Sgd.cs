@@ -1,7 +1,8 @@
 using LucidTensor.Core;
+namespace LucidTensor.Core;
 
 /// <summary>Otimizador de exemplo: consome gradientes usando apenas a API pública do núcleo.</summary>
-internal sealed class Sgd
+public  sealed class Sgd
 {
     private readonly Tensor[] _parameters;
 

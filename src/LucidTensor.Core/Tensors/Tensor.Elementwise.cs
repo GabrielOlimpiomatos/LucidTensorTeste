@@ -25,10 +25,6 @@ public sealed partial class Tensor
         if (leftIsScalar)
             outputShape = right._shape;
 
-<<<<<<< HEAD
-=======
-
->>>>>>> prototype
         var outputLength = Math.Max(left.Length, right.Length);
         var outputData = new float[outputLength];
 

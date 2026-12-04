@@ -2,22 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/LucidTensor.Console/LucidTensor.Console.csproj" />
     <Project Path="src/LucidTensor.Core/LucidTensor.Core.csproj" />
-  </Folder>
-<<<<<<< HEAD
-
-  <Folder Name="/tests/">
-    <Project Path="tests/LucidTensor.Tests/LucidTensor.Tests.csproj" />
-  </Folder>
-
-  <Folder Name="/hosts/">
-    <Project Path="hosts/LucidTensor.UI.Desktop/LucidTensor.UI.Desktop.csproj" />
-    <Project Path="hosts/LucidTensor.UI.Browser/LucidTensor.UI.Browser.csproj" />
     
-    <Project Path="hosts/LucidTensor.UI.Android/LucidTensor.UI.Android.csproj">
-      <Deploy />
-    </Project>
   </Folder>
 </Solution>
-=======
-</Solution>
->>>>>>> prototype

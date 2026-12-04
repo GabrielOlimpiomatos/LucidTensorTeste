@@ -14,11 +14,7 @@ public sealed partial class Tensor
     public ReadOnlySpan<int> Shape => _shape;
     public ReadOnlySpan<float> Data => _data;
 
-<<<<<<< HEAD
-    public Tensor(float[]? data, bool requiresGrad = false)
-=======
     public Tensor(float[] data, bool requiresGrad = false)
->>>>>>> prototype
         : this([data?.Length ?? throw new ArgumentNullException(nameof(data))], data, requiresGrad)
     {
     }
@@ -69,16 +65,9 @@ public sealed partial class Tensor
     public static Tensor Scalar(float value, bool requiresGrad = false)
         => new([], [value], requiresGrad);
 
-<<<<<<< HEAD
-    public float Item() =>
-        Length == 1
-            ? _data[0]
-            : throw new InvalidOperationException("Item requires exactly one element.");
-=======
     public float Item() => Length == 1
         ? _data[0]
         : throw new InvalidOperationException("Item requires exactly one element.");
->>>>>>> prototype
 
     [System.Runtime.CompilerServices.IndexerName("Element")]
     public float this[params int[] indexes]
@@ -105,9 +94,5 @@ public sealed partial class Tensor
     }
 
     public override string ToString() =>
-<<<<<<< HEAD
-        $"Tensor([{string.Join(", ", _shape)}], [{string.Join(", ", _data.Select(value => value.ToString("G6", CultureInfo.InvariantCulture)))}])";
-=======
         $"Tensor([{string.Join(", ", _shape)}], [{string.Join(", ", _data.Select(v => v.ToString("G6", CultureInfo.InvariantCulture)))}])";
->>>>>>> prototype
 }

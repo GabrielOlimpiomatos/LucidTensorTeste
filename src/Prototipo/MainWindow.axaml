@@ -1,0 +1,351 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+
+        xmlns:vm="using:Prototipo.ViewModels"
+        x:DataType="vm:MainWindowViewModel"
+
+        mc:Ignorable="d"
+
+        d:DesignWidth="1000"
+        d:DesignHeight="590"
+
+        Width="1000"
+        Height="590"
+
+        x:Class="Prototipo.MainWindow"
+        Title="Prototipo"
+
+        Background="White"
+        Foreground="#1E1E1E"
+        FontFamily="{StaticResource NunitoFont}">
+
+
+    <!-- ========================= -->
+    <!-- GRID PRINCIPAL            -->
+    <!-- ========================= -->
+
+    <Grid RowDefinitions="40,*">
+
+
+        <!-- ========================= -->
+        <!-- CABEÇALHO                  -->
+        <!-- ========================= -->
+
+        <Grid Grid.Row="0"
+              RowDefinitions="40"
+              ColumnDefinitions="160,*,160">
+
+            <Border Grid.Column="0"
+                    Classes="suave"/>
+
+            <Border Grid.Column="1"
+                    Classes="cabecalho">
+
+                <TextBlock Text="Simulador Backpropagation"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="18"/>
+
+            </Border>
+
+            <Border Grid.Column="2"
+                    Classes="suave"/>
+
+        </Grid>
+
+
+        <!-- ========================= -->
+        <!-- CONTEÚDO PRINCIPAL         -->
+        <!-- ========================= -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="160,300,*">
+
+
+            <!-- ========================= -->
+            <!-- MENU                       -->
+            <!-- ========================= -->
+
+            <Grid Grid.Column="0"
+                  RowDefinitions="*,50">
+
+                <!-- Fundo -->
+                <Border Grid.Row="0"
+                        Classes="suave"
+                        BorderThickness="0,0,2,0"/>
+
+
+                <!-- Navegação -->
+                <StackPanel Grid.Row="0"
+                            Spacing="8"
+                            Margin="0,8,0,0">
+
+                    <RadioButton Classes="selecao"
+                                 GroupName="Menu"
+                                 Content="Gráfico"
+                                 IsChecked="True"/>
+
+                    <RadioButton Classes="selecao"
+                                 GroupName="Menu"
+                                 Content="Rede Neural"/>
+
+                </StackPanel>
+                
+
+                <!-- Ajuda -->
+                <Border Grid.Row="1"
+                        Classes="suave"
+                        Background="White">
+
+                    <TextBlock Text="Ajuda"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="16"/>
+
+                </Border>
+
+            </Grid>
+
+
+            <!-- ========================= -->
+            <!-- CONFIGURAÇÕES             -->
+            <!-- ========================= -->
+
+            <Border Grid.Column="1"
+                    Margin="12"
+                    Classes="suave">
+
+                <StackPanel Margin="20">
+
+
+                    <!-- PONTOS X E Y -->
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="10"
+                          RowSpacing="10"
+                          Margin="0,10">
+
+                        <!-- X -->
+                        <TextBlock Grid.Row="0"
+                                   Grid.Column="0"
+                                   Classes="rotulo"
+                                   Text="Ponto X :"/>
+                        
+                        <TextBox Grid.Row="0"
+                                 Grid.Column="1"
+                                 Classes="entrada"
+                                 Text="{Binding PontoX}"/>
+
+
+                        <!-- Y -->
+                        <TextBlock Grid.Row="1"
+                                   Grid.Column="0"
+                                   Classes="rotulo"
+                                   Text="Ponto Y :"/>
+
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="1"
+                                 Classes="entrada"
+                                 Text="{Binding PontoY}"/>
+
+                    </Grid>
+
+
+                    <!-- ADICIONAR PONTO -->
+                    <Button Margin ="0,0,0,20" Classes="adicionar"
+                            Content="Adicionar Ponto"
+                            Command="{Binding adicionarPonto}"/>
+
+                    <StackPanel Spacing="5">
+                        <!-- ÉPOCAS -->
+                        <TextBlock Classes="tituloCampo"
+                                   Text="Épocas:"/>
+
+                        <TextBox Classes="entradaPequena"
+                                 Text="{Binding Epocas}"/>
+
+
+                        <!-- TAXA DE APRENDIZAGEM -->
+                        <TextBlock Classes="tituloCampo"
+                                   Text="Taxa de Aprendizagem:"/>
+
+                        <TextBox Classes="entradaPequena"
+                                 Text="{Binding TaxaAprendizagem}"/>
+
+                    
+                    </StackPanel>
+                    
+
+                    <!-- ========================= -->
+                    <!-- VELOCIDADE                 -->
+                    <!-- ========================= -->
+
+                    <StackPanel Spacing="5" Margin="0,20">
+
+                        <TextBlock Classes="tituloCampo"
+                                   Text="Velocidade :"/>
+
+                        <!-- Slider -->
+                        <Border Classes="suave"
+                                HorizontalAlignment="Stretch"
+                                Background="White"
+                                CornerRadius="4"
+                                BorderBrush="#DDDDE2">
+
+                            <Slider Classes="velocidade"
+                                    Value="50"/>
+
+                        </Border>
+
+
+                        <!-- Lento / Rápido -->
+                        <Grid ColumnDefinitions="*,*" >
+
+                            <TextBlock Grid.Column="0"
+                                       Classes="indicadorVelocidade"
+                                       Text="Lento"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Classes="indicadorVelocidade"
+                                       HorizontalAlignment="Right"
+                                       Text="Rápido"/>
+
+                        </Grid>
+
+
+                        <!-- TREINAR / PARAR -->
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="20"
+                              Margin="0,15">
+
+                            <Button Grid.Column="0"
+                                    Classes="acao"
+                                    Content="Treinar"
+                                    Command="{Binding treinar}"/>
+
+                            <Button Grid.Column="1"
+                                    Classes="acao"
+                                    Content="Parar"
+                                    Command="{Binding parar}"/>
+
+                        </Grid>
+                            <TextBlock Text="{Binding MensagemErro}"
+                                   Classes="rotulo"/>
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+
+
+            <!-- ========================= -->
+            <!-- ÁREA DE VISUALIZAÇÃO      -->
+            <!-- ========================= -->
+
+            <Grid Grid.Column="2"
+                  RowDefinitions="30,*,30,150"
+                  Margin="0,12,12,12">
+
+
+                <!-- Cabeçalho -->
+                <Border Grid.Row="0"
+                        Classes="suave">
+
+                    <TextBlock Text="Gráfico da Simulação"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="16"/>
+
+                </Border>
+
+
+                <!-- GRÁFICO -->
+                   <!-- GRÁFICO -->
+                <Border Grid.Row="1"
+                        Classes="interno">
+
+                    <ScottPlot:AvaPlot
+                        x:Name="GraficoPlot"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"/>
+
+                </Border>
+
+                <!-- ÉPOCA ATUAL -->
+                <Border Grid.Row="2"
+                        Classes="suave">
+
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="5">
+
+                        <TextBlock Text="Época Atual:"
+                                   FontSize="16"/>
+
+                        <TextBlock Text="0"
+                                   FontSize="16"/>
+
+                    </StackPanel>
+
+                </Border>
+
+
+
+                <!-- PAINÉIS INFERIORES -->
+                <Grid Grid.Row="3"
+                      ColumnDefinitions="*,*"
+                      Margin="0,8,0,0">
+
+
+                    <!-- TREINAMENTO -->
+                    <Grid Grid.Column="0"
+                          RowDefinitions="30,*">
+
+                        <Border Grid.Row="0"
+                                Classes="suave">
+
+                            <TextBlock Text="Treinamento"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="16"/>
+
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Classes="interno"/>
+
+                    </Grid>
+
+
+                    <!-- REDE -->
+                    <Grid Grid.Column="1"
+                          RowDefinitions="30,*">
+
+                        <Border Grid.Row="0"
+                                Classes="suave">
+
+                            <TextBlock Text="Rede"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontSize="16"/>
+
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Classes="interno"/>
+
+                    </Grid>
+
+                </Grid>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

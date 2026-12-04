@@ -28,13 +28,8 @@ public sealed partial class Tensor
         {
             double sum = 0;
 
-<<<<<<< HEAD
-            for (var index = 0; index < inner; index++)
-                sum += (double)a[row, index] * b[index, col];
-=======
             for (var k = 0; k < inner; k++)
                 sum += (double)a[row, k] * b[k, col];
->>>>>>> prototype
 
             data[row * cols + col] = (float)sum;
         }

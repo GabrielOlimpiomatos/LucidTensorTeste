@@ -157,7 +157,7 @@
                     <!-- ADICIONAR PONTO -->
                     <Button Margin ="0,0,0,20" Classes="adicionar"
                             Content="Adicionar Ponto"
-                            Command="{Binding adicionarPonto}"/>
+                            Command="{Binding AdicionarPontoCommand}"/>
 
                     <StackPanel Spacing="5">
                         <!-- ÉPOCAS -->
@@ -196,7 +196,7 @@
                                 BorderBrush="#DDDDE2">
 
                             <Slider Classes="velocidade"
-                                    Value="50"/>
+                                    Value="{Binding Velocidade}"/>
 
                         </Border>
 
@@ -224,12 +224,12 @@
                             <Button Grid.Column="0"
                                     Classes="acao"
                                     Content="Treinar"
-                                    Command="{Binding treinar}"/>
+                                    Command="{Binding TreinarCommand}"/>
 
                             <Button Grid.Column="1"
                                     Classes="acao"
                                     Content="Parar"
-                                    Command="{Binding parar}"/>
+                                    Command="{Binding PararCommand}"/>
 
                         </Grid>
                             <TextBlock Text="{Binding MensagemErro}"
@@ -286,7 +286,7 @@
                         <TextBlock Text="Época Atual:"
                                    FontSize="16"/>
 
-                        <TextBlock Text="0"
+                        <TextBlock Text="{Binding EpocaAtual}"
                                    FontSize="16"/>
 
                     </StackPanel>
@@ -316,7 +316,15 @@
                         </Border>
 
                         <Border Grid.Row="1"
-                                Classes="interno"/>
+                                Classes="interno"
+                                Padding="10">
+
+                            <TextBlock Text="{Binding StatusTreinamento}"
+                                       Classes="rotulo"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Top"/>
+
+                        </Border>
 
                     </Grid>
 
@@ -336,7 +344,15 @@
                         </Border>
 
                         <Border Grid.Row="1"
-                                Classes="interno"/>
+                                Classes="interno"
+                                Padding="10">
+
+                            <TextBlock Text="{Binding StatusRede}"
+                                       Classes="rotulo"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Top"/>
+
+                        </Border>
 
                     </Grid>
 

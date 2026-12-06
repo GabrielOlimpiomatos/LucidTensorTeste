@@ -1,68 +1,85 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Prototipo.Models;
+using Prototipo.Services;
 using Prototipo.Validators;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace Prototipo.ViewModels;
 
-
-//Integracao entre as variaveis do front-end com back-end 
-
 public partial class MainWindowViewModel : ObservableValidator
 {
-    // Gera a propriedade observável, ativa a validação automática
-    // e verifica se o valor informado é um número decimal válido.
-    //[ObservableProperty]
-    //[NotifyDataErrorInfo]
-    //[Double]
+    private readonly TrainingService _trainingService = new();
+    private CancellationTokenSource? _trainingCts;
 
-    //Caixa de texto ponto X
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Double]
-    public string pontoX = "0";
+    private string pontoX = "0";
 
-    //Caixa de texto ponto Y
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Double]
-    public string pontoY = "0";
+    private string pontoY = "0";
 
-    //Caixa de texto epocas 
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Integer]
-    public string epocas = "100";
+    private string epocas = "100";
 
-    //Caixa de texto taxa de aprendizagem
     [ObservableProperty]
     [NotifyDataErrorInfo]
     [Double]
-    public string taxaAprendizagem = "0.1";
+    private string taxaAprendizagem = "0.1";
 
-    //Slider velocidade
+    // Matches Styles1.axaml Slider.velocidade (Minimum="0", Maximum="100")
     [ObservableProperty]
-    public double velocidade = 0.5;
+    private double velocidade = 50;
 
-    //Lista de pontos
-    public ObservableCollection<Ponto> Pontos { get; set; } = new();
+    [ObservableProperty]
+    private string mensagemErro = "";
 
-    
-    //Botao Adicionar Ponto
-    [RelayCommand] 
-    public void adicionarPonto()
+    [ObservableProperty]
+    private int epocaAtual;
+
+    [ObservableProperty]
+    private string statusTreinamento = "Aguardando início.";
+
+    [ObservableProperty]
+    private string statusRede = "Modelo: Linear1d\ny = w·x + b";
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(AdicionarPontoCommand))]
+    [NotifyCanExecuteChangedFor(nameof(TreinarCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PararCommand))]
+    private bool isTraining;
+
+    public ObservableCollection<Ponto> Pontos { get; } = new();
+
+    public double[]? LinhaXs { get; private set; }
+    public double[]? LinhaYs { get; private set; }
+
+    public event Action? GraficoAtualizado;
+
+    private bool CanEditarOuTreinar() => !IsTraining;
+    private bool CanParar() => IsTraining;
+
+    [RelayCommand(CanExecute = nameof(CanEditarOuTreinar))]
+    public void AdicionarPonto()
     {
         ValidateProperty(PontoX, nameof(PontoX));
         ValidateProperty(PontoY, nameof(PontoY));
         if (GetErrors(nameof(PontoX)).Any() || GetErrors(nameof(PontoY)).Any())
             return;
 
-        double x = double.Parse(pontoX.Replace(',', '.'), System.Globalization.CultureInfo.InvariantCulture);
-        double y = double.Parse(pontoY.Replace(',', '.'), System.Globalization.CultureInfo.InvariantCulture);
+        double x = double.Parse(PontoX.Replace(',', '.'), CultureInfo.InvariantCulture);
+        double y = double.Parse(PontoY.Replace(',', '.'), CultureInfo.InvariantCulture);
 
         PontoX = "0";
         PontoY = "0";
@@ -76,33 +93,87 @@ public partial class MainWindowViewModel : ObservableValidator
         Pontos.Add(new Ponto(x, y));
     }
 
-    [ObservableProperty]
-    private string mensagemErro = "";
-
-    //Botao Treinar
-    [RelayCommand]
-    public void treinar()
+    [RelayCommand(CanExecute = nameof(CanEditarOuTreinar))]
+    public async Task Treinar()
     {
         ValidateAllProperties();
         if (HasErrors)
         {
-            MensagemErro = "Preencha todos os campos \ncorretamente.";
+            MensagemErro = "Preencha todos os campos\ncorretamente.";
             return;
         }
-        MensagemErro = "";
 
-        foreach (Ponto ponto in Pontos)
+        if (Pontos.Count == 0)
         {
-            Debug.WriteLine(FormattableString.Invariant($"Ponto: ({ponto.X}, {ponto.Y})"));
+            MensagemErro = "Adicione ao menos um ponto.";
+            return;
+        }
+
+        int epochs = int.Parse(Epocas, CultureInfo.InvariantCulture);
+        float learningRate = float.Parse(TaxaAprendizagem.Replace(',', '.'), CultureInfo.InvariantCulture);
+
+        if (epochs <= 0)
+        {
+            MensagemErro = "Épocas deve ser maior que zero.";
+            return;
+        }
+
+        if (!float.IsFinite(learningRate) || learningRate <= 0f)
+        {
+            MensagemErro = "Taxa de aprendizagem deve ser maior que zero.";
+            return;
+        }
+
+        MensagemErro = "";
+        EpocaAtual = 0;
+        LinhaXs = null;
+        LinhaYs = null;
+        GraficoAtualizado?.Invoke();
+
+        using var cts = new CancellationTokenSource();
+        _trainingCts = cts;
+        IsTraining = true;
+        StatusTreinamento = "Treinando...";
+
+        var progress = new Progress<TrainingSnapshot>(snapshot =>
+        {
+            EpocaAtual = snapshot.Epoch;
+            StatusTreinamento = $"Época: {snapshot.Epoch}/{epochs}\nPerda (MSE): {snapshot.Loss:F6}";
+            StatusRede = $"Modelo: Linear1d\nw = {snapshot.Weight:F4}\nb = {snapshot.Bias:F4}\ny = {snapshot.Weight:F4}x + {snapshot.Bias:F4}";
+            LinhaXs = snapshot.LineXs;
+            LinhaYs = snapshot.LineYs;
+            GraficoAtualizado?.Invoke();
+        });
+
+        try
+        {
+            await _trainingService.TrainAsync(
+                Pontos.ToArray(),
+                epochs,
+                learningRate,
+                () => Velocidade,
+                progress,
+                cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            StatusTreinamento = $"Interrompido na época {EpocaAtual}.";
+        }
+        catch (Exception ex)
+        {
+            MensagemErro = ex.Message;
+            StatusTreinamento = "Treinamento falhou.";
+        }
+        finally
+        {
+            _trainingCts = null;
+            IsTraining = false;
         }
     }
 
-    //Botao Parar
-    [RelayCommand]
-    public void parar() 
-    { 
-        
+    [RelayCommand(CanExecute = nameof(CanParar))]
+    public void Parar()
+    {
+        _trainingCts?.Cancel();
     }
-
-
 }

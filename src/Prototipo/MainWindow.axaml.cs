@@ -1,9 +1,6 @@
 using Avalonia.Controls;
-using Avalonia.Input;
 using Prototipo.Models;
 using Prototipo.ViewModels;
-using System.Collections;
-using System.Linq;
 using System.Collections.Generic;
 
 namespace Prototipo;
@@ -11,7 +8,8 @@ namespace Prototipo;
 public partial class MainWindow : Window
 {
     private readonly Grafico grafico = new Grafico();
-    private void atualizarGrafico(IEnumerable<Ponto> pontos)
+
+    private void atualizarGrafico(IEnumerable<Ponto> pontos, double[]? linhaXs = null, double[]? linhaYs = null)
     {
         double[] xs = grafico.ObterX(pontos);
         double[] ys = grafico.ObterY(pontos);
@@ -19,11 +17,18 @@ public partial class MainWindow : Window
         GraficoPlot.Plot.Clear();
         iniciarGrafico();
 
+        if (linhaXs is { Length: >= 2 } && linhaYs is { Length: >= 2 })
+        {
+            var linha = GraficoPlot.Plot.Add.ScatterLine(linhaXs, linhaYs);
+            linha.LineWidth = 2;
+        }
+
         if (xs.Length > 0)
             GraficoPlot.Plot.Add.ScatterPoints(xs, ys);
 
         GraficoPlot.Refresh();
     }
+
     private void iniciarGrafico()
     {
         var eixoX = GraficoPlot.Plot.Add.HorizontalLine(0);
@@ -42,6 +47,7 @@ public partial class MainWindow : Window
             top: 16
         );
     }
+
     public MainWindow()
     {
         InitializeComponent();
@@ -49,9 +55,8 @@ public partial class MainWindow : Window
         var vm = new MainWindowViewModel();
         DataContext = vm;
 
-        //atualiza o grafico toda vez que adicionar um elemento Ponto
-        vm.Pontos.CollectionChanged += (_,_) => atualizarGrafico(vm.Pontos);
-
+        // Atualiza o grafico quando a lista de pontos ou a linha do modelo mudar.
+        vm.Pontos.CollectionChanged += (_, _) => atualizarGrafico(vm.Pontos, vm.LinhaXs, vm.LinhaYs);
+        vm.GraficoAtualizado += () => atualizarGrafico(vm.Pontos, vm.LinhaXs, vm.LinhaYs);
     }
-   
 }

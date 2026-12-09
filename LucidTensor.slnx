@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/LucidTensor.Console/LucidTensor.Console.csproj" />
     <Project Path="src/LucidTensor.Core/LucidTensor.Core.csproj" />
+    <Project Path="src/LucidTensor.IO/LucidTensor.IO.csproj" />
     
   </Folder>
 </Solution>

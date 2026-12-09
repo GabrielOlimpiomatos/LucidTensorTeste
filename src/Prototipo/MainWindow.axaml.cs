@@ -2,6 +2,9 @@ using Avalonia.Controls;
 using Prototipo.Models;
 using Prototipo.ViewModels;
 using System.Collections.Generic;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+
 
 namespace Prototipo;
 
@@ -58,5 +61,27 @@ public partial class MainWindow : Window
         // Atualiza o grafico quando a lista de pontos ou a linha do modelo mudar.
         vm.Pontos.CollectionChanged += (_, _) => atualizarGrafico(vm.Pontos, vm.LinhaXs, vm.LinhaYs);
         vm.GraficoAtualizado += () => atualizarGrafico(vm.Pontos, vm.LinhaXs, vm.LinhaYs);
+    }
+
+    public async void OnCarregarCsvClick(object? sender, RoutedEventArgs e){
+        if(DataContext is not MainWindowViewModel viewModel){
+            return;
+        }
+
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions{
+            Title = "Selecionar dataset CSV",
+            AllowMultiple = false,
+            FileTypeFilter = [new FilePickerFileType("Arquivos CSV"){ Patterns = ["*.csv"]}]
+        });
+
+        if (files.Count == 0){
+            return;
+        }
+
+        string? filePath = files[0].TryGetLocalPath();
+        if(!string.IsNullOrWhiteSpace(filePath)){
+            await viewModel.CarregarCsvAsync(filePath);
+        }
+
     }
 }

@@ -35,26 +35,43 @@
         <!-- ========================= -->
 
         <Grid Grid.Row="0"
-              RowDefinitions="40"
-              ColumnDefinitions="160,*,160">
+      RowDefinitions="40"
+      ColumnDefinitions="160,*,160">
 
-            <Border Grid.Column="0"
-                    Classes="suave"/>
+    <Border Grid.Column="0"
+            Classes="suave">
 
-            <Border Grid.Column="1"
-                    Classes="cabecalho">
+        <Button Content="Carregar"
+                Click="OnCarregarCsvClick"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Height="40"
+                FontSize="16"/>
 
-                <TextBlock Text="Simulador Backpropagation"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           FontSize="18"/>
+    </Border>
 
-            </Border>
+    <Border Grid.Column="1"
+            Classes="cabecalho">
 
-            <Border Grid.Column="2"
-                    Classes="suave"/>
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
 
-        </Grid>
+            <TextBlock Text="Simulador Backpropagation"
+                       VerticalAlignment="Center"
+                       FontSize="18"/>
+
+        </StackPanel>
+
+    </Border>
+
+    <Border Grid.Column="2"
+            Classes="suave"/>
+
+</Grid>
 
 
         <!-- ========================= -->

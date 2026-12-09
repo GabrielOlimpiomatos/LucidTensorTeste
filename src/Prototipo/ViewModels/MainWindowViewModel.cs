@@ -176,4 +176,47 @@ public partial class MainWindowViewModel : ObservableValidator
     {
         _trainingCts?.Cancel();
     }
+
+    private readonly DatasetService _datasetService = new();
+
+    public async Task CarregarCsvAsync(string filePath)
+    {
+        try
+        {
+            MensagemErro = "";
+
+            // 1 entrada (X) e 1 saída (Y), compatível com Ponto(x, y) e Linear1d
+            var amostras = await _datasetService.LoadCsvAsync(
+                filePath,
+                inputCount: 1,
+                targetCount: 1,
+                hasHeader: true);
+
+            Pontos.Clear();
+            LinhaXs = null;
+            LinhaYs = null;
+
+            foreach (var amostra in amostras)
+            {
+                double x = amostra.Inputs[0];
+                double y = amostra.Targets[0];
+
+                if (!Pontos.Any(p => p.X == x && p.Y == y))
+                {
+                    Pontos.Add(new Ponto(x, y));
+                }
+            }
+            if (Pontos.Count == 0)
+{
+    MensagemErro = "O arquivo CSV está vazio ou não possui pontos válidos.";
+}
+
+            GraficoAtualizado?.Invoke();
+            StatusTreinamento = $"{Pontos.Count} pontos carregados do CSV.";
+        }
+        catch (Exception ex)
+        {
+            MensagemErro = $"Erro ao ler CSV: {ex.Message}";
+        }
+    }
 }

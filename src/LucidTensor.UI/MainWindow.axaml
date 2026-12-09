@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:ScottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
 
-        xmlns:vm="using:Prototipo.ViewModels"
+        xmlns:vm="using:LucidTensor.UI.ViewModels"
         x:DataType="vm:MainWindowViewModel"
 
         mc:Ignorable="d"
@@ -15,8 +15,8 @@
         Width="1000"
         Height="590"
 
-        x:Class="Prototipo.MainWindow"
-        Title="Prototipo"
+        x:Class="LucidTensor.UI.MainWindow"
+        Title="LucidTensor"
 
         Background="White"
         Foreground="#1E1E1E"

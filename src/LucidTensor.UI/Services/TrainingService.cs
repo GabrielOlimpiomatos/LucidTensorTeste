@@ -1,12 +1,12 @@
 using LucidTensor.Core;
-using Prototipo.Models;
+using LucidTensor.UI.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Prototipo.Services;
+namespace LucidTensor.UI.Services;
 
 public sealed record TrainingSnapshot(
     int Epoch,

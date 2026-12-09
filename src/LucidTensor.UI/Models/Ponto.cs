@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Prototipo.Models;
+namespace LucidTensor.UI.Models;
 public class Ponto
 {
     public double X { get; set; }

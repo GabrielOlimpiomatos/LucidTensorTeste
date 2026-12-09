@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Prototipo.Services;
+namespace LucidTensor.UI.Services;
 
 public sealed class DatasetService
 {

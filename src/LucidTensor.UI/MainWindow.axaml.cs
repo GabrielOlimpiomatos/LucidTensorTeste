@@ -1,12 +1,12 @@
 using Avalonia.Controls;
-using Prototipo.Models;
-using Prototipo.ViewModels;
+using LucidTensor.UI.Models;
+using LucidTensor.UI.ViewModels;
 using System.Collections.Generic;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 
 
-namespace Prototipo;
+namespace LucidTensor.UI;
 
 public partial class MainWindow : Window
 {

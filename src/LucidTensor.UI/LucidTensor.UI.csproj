@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>Prototipo</RootNamespace>
+    <RootNamespace>LucidTensor.UI</RootNamespace>
+    <AssemblyName>LucidTensor.UI</AssemblyName>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

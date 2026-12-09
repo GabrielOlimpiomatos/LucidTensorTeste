@@ -3,6 +3,9 @@
     <Project Path="src/LucidTensor.Console/LucidTensor.Console.csproj" />
     <Project Path="src/LucidTensor.Core/LucidTensor.Core.csproj" />
     <Project Path="src/LucidTensor.IO/LucidTensor.IO.csproj" />
-    
+    <Project Path="src/LucidTensor.UI/LucidTensor.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LucidTensor.Tests/LucidTensor.Tests.csproj" />
   </Folder>
 </Solution>

@@ -2,7 +2,7 @@
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
-namespace Prototipo;
+namespace LucidTensor.UI;
 
 public partial class App : Application
 {

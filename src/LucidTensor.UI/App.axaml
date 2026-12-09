@@ -1,11 +1,11 @@
 ﻿
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="Prototipo.App"
+             x:Class="LucidTensor.UI.App"
              RequestedThemeVariant="Light">
     <Application.Resources>
         <FontFamily x:Key="NunitoFont">
-            avares://Prototipo/Assets/Fonts#Nunito
+            avares://LucidTensor.UI/Assets/Fonts#Nunito
         </FontFamily>
     </Application.Resources>
 

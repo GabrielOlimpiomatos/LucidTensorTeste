@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Prototipo.Models;
+namespace LucidTensor.UI.Models;
 public class Grafico
 {
     public double[] ObterX(IEnumerable<Ponto> pontos)

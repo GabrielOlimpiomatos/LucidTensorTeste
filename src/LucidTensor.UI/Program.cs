@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace Prototipo;
+namespace LucidTensor.UI;
 
 class Program
 {

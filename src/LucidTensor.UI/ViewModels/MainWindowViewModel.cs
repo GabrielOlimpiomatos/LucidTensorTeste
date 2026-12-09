@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Prototipo.Models;
-using Prototipo.Services;
-using Prototipo.Validators;
+using LucidTensor.UI.Models;
+using LucidTensor.UI.Services;
+using LucidTensor.UI.Validators;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -11,7 +11,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Prototipo.ViewModels;
+namespace LucidTensor.UI.ViewModels;
 
 public partial class MainWindowViewModel : ObservableValidator
 {

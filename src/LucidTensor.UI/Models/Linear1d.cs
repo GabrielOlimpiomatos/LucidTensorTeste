@@ -1,5 +1,5 @@
 using LucidTensor.Core;
-namespace Prototipo.Models;
+namespace LucidTensor.UI.Models;
 
 public sealed class Linear1d : Module
 {

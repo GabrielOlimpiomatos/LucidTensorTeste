@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 
-namespace Prototipo.Validators;
+namespace LucidTensor.UI.Validators;
 
 public class DoubleAttribute : ValidationAttribute
 {
